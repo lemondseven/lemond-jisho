@@ -42,7 +42,7 @@ export class Db {
 
       await this.client.query(`
         CREATE TABLE IF NOT EXISTS kotoba_kanji (
-          id SERIAL PRIMARY KEY,
+          id TEXT PRIMARY KEY,
           kotoba_id INTEGER REFERENCES kotoba(id) ON DELETE CASCADE,
           expression TEXT NOT NULL,
           information TEXT[],
@@ -53,7 +53,7 @@ export class Db {
       await this.client.query(`
         CREATE TABLE IF NOT EXISTS kotoba_kanji_related (
           id SERIAL PRIMARY KEY,
-          kotoba_kanji_id INTEGER REFERENCES kotoba_kanji(id) ON DELETE CASCADE,
+          kotoba_kanji_id TEXT REFERENCES kotoba_kanji(id) ON DELETE CASCADE,
           c TEXT NOT NULL,
           kanji_id TEXT REFERENCES kanji(id) ON DELETE CASCADE
         );
@@ -61,7 +61,7 @@ export class Db {
 
       await this.client.query(`
         CREATE TABLE IF NOT EXISTS kotoba_reading (
-          id SERIAL PRIMARY KEY,
+          id TEXT PRIMARY KEY,
           kotoba_id INTEGER REFERENCES kotoba(id) ON DELETE CASCADE,
           expression TEXT NOT NULL,
           is_no_kanji BOOLEAN DEFAULT false,
@@ -72,7 +72,7 @@ export class Db {
       `);
       await this.client.query(`
         CREATE TABLE IF NOT EXISTS kotoba_definitions (
-          id SERIAL PRIMARY KEY,
+          id TEXT PRIMARY KEY,
           kotoba_id INTEGER REFERENCES kotoba(id) ON DELETE CASCADE,
           restricted_kanji TEXT[],
           restricted_reading TEXT[],
@@ -87,7 +87,7 @@ export class Db {
       await this.client.query(`
         CREATE TABLE IF NOT EXISTS kotoba_definition_glossary (
           id SERIAL PRIMARY KEY,
-          kotoba_definitions_id INTEGER REFERENCES kotoba_definitions(id) ON DELETE CASCADE,
+          kotoba_definitions_id TEXT REFERENCES kotoba_definitions(id) ON DELETE CASCADE,
           value TEXT NOT NULL,
           g_type TEXT
         );
